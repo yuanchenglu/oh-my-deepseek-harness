@@ -7,6 +7,16 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ---
 
+## [v3.0.1] - 2026-12-12
+
+### Fixed | 修复
+- `POST /memory/tag` 现在会真正落库（此前只做层级分类并返回，`memories` 表始终为空）。
+  语义对齐「打标签并保存」：分类 → 提取标签 → `storage.insert_memory(source="memory_tag")`。
+  实测：连续 5 次调用后 `memories` 表 +5 行，按标签可查回全部内容。
+
+### Verified | 验证
+- `h3_memory.py`：`before=0 → delta=5`，`source=memory_tag`，`layer=constraint`。
+
 ## [v3.0.0] - 2026-10-08
 
 First Stable release. Release identity: Git/GitHub `v3.0.0`, Python distribution `3.0.0`, Plugin manifests `3.0.0`.
