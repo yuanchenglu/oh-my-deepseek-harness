@@ -1198,6 +1198,11 @@ async def tag_memory(req: TagRequest):
         layer, matched_kws, confidence = classify(req.content)
         tags = extract_tags(req.content)
 
+        # 落库：memory_tag 语义是「打标签并保存」，只分类不写库等于记忆链是空的
+        entry = MemoryEntry(content=req.content, tags=tags, layer=layer)
+        row_id = storage.insert_memory(entry, source="memory_tag")
+        logger.info("memory_tag 落库 row=%s tags=%s layer=%s", row_id, tags, layer.value)
+
         return TagResponse(
             content=req.content,
             tags=tags,
